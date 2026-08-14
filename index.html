@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="A lightweight PWA for flexible strength and general-fitness workout guidance and tracking." />
+  <title>Workout Guide</title>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <div class="eyebrow">PERSONAL TRAINING GUIDE</div>
+      <h1>Workout Guide <span class="version">v1.1</span></h1>
+    </div>
+    <button id="installBtn" class="ghost hidden">Install</button>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="today" class="tab active">Today</button>
+    <button data-tab="history" class="tab">History</button>
+    <button data-tab="progress" class="tab">Progress</button>
+    <button data-tab="settings" class="tab">Settings</button>
+  </nav>
+
+  <main>
+    <section id="today" class="panel active">
+      <div class="card hero">
+        <div>
+          <div class="label">NEXT UP</div>
+          <h2 id="workoutName">Push</h2>
+          <p id="workoutFocus">Chest · Shoulders · Triceps</p>
+        </div>
+        <div class="duration-control">
+          <span>Time</span>
+          <div class="segmented">
+            <button data-minutes="30">30</button>
+            <button data-minutes="45" class="selected">45</button>
+            <button data-minutes="60">60</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" class="primary">Generate Workout</button>
+        <button id="advanceBtn" class="secondary">Skip / Next Type</button>
+      </div>
+
+      <div id="workoutList"></div>
+
+      <div class="card">
+        <div class="row between">
+          <div>
+            <div class="label">BODY WEIGHT</div>
+            <h3>Track today</h3>
+          </div>
+          <div class="goal-pill">Goal: 195 lb</div>
+        </div>
+        <div class="weight-entry">
+          <input id="weightInput" type="number" step="0.1" placeholder="205.0" />
+          <button id="saveWeightBtn" class="secondary">Save</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="card">
+        <div class="label">RECENT TRAINING</div>
+        <h2>Workout History</h2>
+        <div id="historyList" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="progress" class="panel">
+      <div class="card">
+        <div class="label">7-DAY VIEW</div>
+        <h2>Muscle Group Status</h2>
+        <div id="muscleStatus"></div>
+      </div>
+
+      <div class="card">
+        <div class="label">BODY WEIGHT</div>
+        <h2>Weight Trend</h2>
+        <div id="weightHistory" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="settings" class="panel">
+      <div class="card">
+        <div class="label">PROFILE</div>
+        <h2>Training Settings</h2>
+
+        <label>Primary goal
+          <select id="goalSelect">
+            <option value="general">General fitness</option>
+            <option value="strength">Strength</option>
+            <option value="hybrid">General fitness + strength</option>
+          </select>
+        </label>
+
+        <label>Default workout length
+          <select id="durationSelect">
+            <option value="30">30 minutes</option>
+            <option value="45" selected>45 minutes</option>
+            <option value="60">60 minutes</option>
+          </select>
+        </label>
+
+        <label>Goal weight (lb)
+          <input id="goalWeightInput" type="number" step="0.1" value="195" />
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="label">EQUIPMENT</div>
+        <h2>Available at Home</h2>
+        <div id="equipmentList" class="check-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="label">DATA</div>
+        <h2>Backup / Restore</h2>
+        <div class="actions">
+          <button id="exportBtn" class="secondary">Export JSON</button>
+          <label class="secondary file-btn">Import JSON<input id="importInput" type="file" accept="application/json" /></label>
+          <button id="resetBtn" class="danger">Reset Data</button>
+        </div>
+      </div>
+    </section>
+    <div class="repo-note">Workout Guide v1.1 · Local-first PWA</div>
+  </main>
+
+  <template id="exerciseTemplate">
+    <article class="exercise card">
+      <div class="exercise-head">
+        <div>
+          <div class="exercise-number"></div>
+          <h3 class="exercise-name"></h3>
+          <p class="exercise-meta"></p>
+        </div>
+        <button class="swap-btn ghost">Swap</button>
+      </div>
+      <div class="sets"></div>
+      <div class="exercise-footer">
+        <span class="suggestion"></span>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
