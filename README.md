@@ -1,5 +1,7 @@
 # Workout Guide
 
+**Current version: v1.2**
+
 A lightweight, mobile-friendly Progressive Web App (PWA) for generating and tracking flexible strength and general-fitness workouts.
 
 ## Live app
@@ -25,6 +27,12 @@ The goal is to provide enough structure to make workout decisions easy without r
 - Local-first IndexedDB storage
 - JSON backup and restore
 - Installable PWA with offline caching
+- Screen wake lock while a workout is active
+- Automatic suggested set/repetition prefilling
+- First-set weight/reps copy forward to untouched later sets
+- Optional 1-rep-max based starting load suggestions for selected compound lifts
+- Automatic accessory supersets
+- Automatic rest timer with −15 / Skip / +15 controls
 - No account or server-side database required
 
 ## Home gym equipment supported
@@ -99,6 +107,18 @@ Then open:
 5. Save.
 
 The relative URLs in v1.1 are designed to work when the app is published under a GitHub Pages project path such as `/workout-guide/`.
+
+## V1.2 workout behavior
+
+When a workout is generated, the app requests a screen wake lock (when supported and enabled) so the display remains active during training.
+
+Set weights and reps are prefilled from recent exercise history. If no history exists, target reps are still prefilled; selected compound exercises can also use an optional 1-rep max to estimate a starting working load.
+
+Changing the first set's weight or reps copies the value into later untouched sets. Later sets remain individually editable.
+
+Accessory movements are paired into supersets when possible. Completing the first exercise in a superset directs the user to the paired exercise; completing the second starts the configured superset rest timer.
+
+Standalone compound and accessory sets start their configured rest timers automatically when marked complete.
 
 ## Roadmap
 
