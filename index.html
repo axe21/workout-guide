@@ -1,211 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#111827" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-  <link rel="stylesheet" href="styles.css" />
-  <meta name="description" content="A lightweight PWA for flexible strength and general-fitness workout guidance and tracking." />
-  <title>Workout Guide</title>
-</head>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="description" content="Flexible strength and general fitness workout guide.">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./styles.css"><title>Workout Guide</title></head>
 <body>
-  <header class="app-header">
-    <div>
-      <div class="eyebrow">PERSONAL TRAINING GUIDE</div>
-      <h1>Workout Guide <span class="version">v1.2</span></h1>
-    </div>
-    <button id="installBtn" class="ghost hidden">Install</button>
-  </header>
-
-  <nav class="tabs">
-    <button data-tab="today" class="tab active">Today</button>
-    <button data-tab="history" class="tab">History</button>
-    <button data-tab="progress" class="tab">Progress</button>
-    <button data-tab="settings" class="tab">Settings</button>
-  </nav>
-
-  <main>
-    <section id="today" class="panel active">
-      <div class="card hero">
-        <div>
-          <div class="label">NEXT UP</div>
-          <h2 id="workoutName">Push</h2>
-          <p id="workoutFocus">Chest · Shoulders · Triceps</p>
-        </div>
-        <div class="duration-control">
-          <span>Time</span>
-          <div class="segmented">
-            <button data-minutes="30">30</button>
-            <button data-minutes="45" class="selected">45</button>
-            <button data-minutes="60">60</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button id="generateBtn" class="primary">Generate Workout</button>
-        <button id="advanceBtn" class="secondary">Skip / Next Type</button>
-      </div>
-
-      <div id="workoutStatus" class="workout-status hidden">
-        <span id="awakeStatus">Screen awake</span>
-        <span id="supersetStatus"></span>
-      </div>
-
-      <div id="workoutList"></div>
-
-      <div class="card">
-        <div class="row between">
-          <div>
-            <div class="label">BODY WEIGHT</div>
-            <h3>Track today</h3>
-          </div>
-          <div class="goal-pill">Goal: 195 lb</div>
-        </div>
-        <div class="weight-entry">
-          <input id="weightInput" type="number" step="0.1" placeholder="205.0" />
-          <button id="saveWeightBtn" class="secondary">Save</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="history" class="panel">
-      <div class="card">
-        <div class="label">RECENT TRAINING</div>
-        <h2>Workout History</h2>
-        <div id="historyList" class="stack"></div>
-      </div>
-    </section>
-
-    <section id="progress" class="panel">
-      <div class="card">
-        <div class="label">7-DAY VIEW</div>
-        <h2>Muscle Group Status</h2>
-        <div id="muscleStatus"></div>
-      </div>
-
-      <div class="card">
-        <div class="label">BODY WEIGHT</div>
-        <h2>Weight Trend</h2>
-        <div id="weightHistory" class="stack"></div>
-      </div>
-    </section>
-
-    <section id="settings" class="panel">
-      <div class="card">
-        <div class="label">PROFILE</div>
-        <h2>Training Settings</h2>
-
-        <label>Primary goal
-          <select id="goalSelect">
-            <option value="general">General fitness</option>
-            <option value="strength">Strength</option>
-            <option value="hybrid">General fitness + strength</option>
-          </select>
-        </label>
-
-        <label>Default workout length
-          <select id="durationSelect">
-            <option value="30">30 minutes</option>
-            <option value="45" selected>45 minutes</option>
-            <option value="60">60 minutes</option>
-          </select>
-        </label>
-
-        <label>Goal weight (lb)
-          <input id="goalWeightInput" type="number" step="0.1" value="195" />
-        </label>
-      </div>
-
-      <div class="card">
-        <div class="label">EQUIPMENT</div>
-        <h2>Available at Home</h2>
-        <div id="equipmentList" class="check-grid"></div>
-      </div>
-
-
-      <div class="card">
-        <div class="label">WORKOUT BEHAVIOR</div>
-        <h2>Workout Assistance</h2>
-        <label class="toggle-row">
-          <span>
-            <strong>Keep screen awake</strong>
-            <small>Prevent the phone from sleeping while a generated workout is active.</small>
-          </span>
-          <input id="keepAwakeInput" type="checkbox" checked />
-        </label>
-
-        <label>Compound rest
-          <select id="compoundRestSelect">
-            <option value="60">60 seconds</option>
-            <option value="90" selected>90 seconds</option>
-            <option value="120">120 seconds</option>
-            <option value="150">150 seconds</option>
-          </select>
-        </label>
-
-        <label>Accessory / superset rest
-          <select id="accessoryRestSelect">
-            <option value="45">45 seconds</option>
-            <option value="60" selected>60 seconds</option>
-            <option value="75">75 seconds</option>
-            <option value="90">90 seconds</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="card">
-        <div class="label">OPTIONAL</div>
-        <h2>Estimated 1-Rep Maxes</h2>
-        <p class="settings-help">Used only when an exercise has no workout history yet. Leave blank if you prefer to enter the first working weight yourself.</p>
-        <div id="maxesList" class="max-grid"></div>
-      </div>
-
-      <div class="card">
-        <div class="label">DATA</div>
-        <h2>Backup / Restore</h2>
-        <div class="actions">
-          <button id="exportBtn" class="secondary">Export JSON</button>
-          <label class="secondary file-btn">Import JSON<input id="importInput" type="file" accept="application/json" /></label>
-          <button id="resetBtn" class="danger">Reset Data</button>
-        </div>
-      </div>
-    </section>
-    <div class="repo-note">Workout Guide v1.2 · Local-first PWA</div>
-  </main>
-
-  <div id="restTimer" class="rest-timer hidden" aria-live="polite">
-    <div>
-      <div class="rest-label">REST</div>
-      <div id="restTime" class="rest-time">01:30</div>
-      <div id="restHint" class="rest-hint"></div>
-    </div>
-    <div class="rest-actions">
-      <button id="minusRestBtn" class="timer-btn">−15</button>
-      <button id="skipRestBtn" class="timer-btn">Skip</button>
-      <button id="plusRestBtn" class="timer-btn">+15</button>
-    </div>
-  </div>
-
-  <template id="exerciseTemplate">
-    <article class="exercise card">
-      <div class="exercise-head">
-        <div>
-          <div class="exercise-number"></div>
-          <h3 class="exercise-name"></h3>
-          <p class="exercise-meta"></p>
-        </div>
-        <button class="swap-btn ghost">Swap</button>
-      </div>
-      <div class="sets"></div>
-      <div class="exercise-footer">
-        <span class="suggestion"></span>
-      </div>
-    </article>
-  </template>
-
-  <script src="app.js"></script>
-</body>
-</html>
+<header><div><small>PERSONAL TRAINING GUIDE</small><h1>Workout Guide <em>v1.3</em></h1></div></header>
+<nav><button data-tab="today" class="active">Today</button><button data-tab="history">History</button><button data-tab="progress">Progress</button><button data-tab="settings">Settings</button></nav>
+<main>
+<section id="today" class="panel active">
+ <div class="card hero"><div><small>NEXT UP</small><h2 id="workoutName"></h2><p id="workoutFocus"></p></div>
+ <div><small>TIME</small><div class="seg"><button data-min="30">30</button><button data-min="45">45</button><button data-min="60">60</button></div></div></div>
+ <div class="actions"><button id="generate" class="primary">Generate Workout</button><button id="skip">Skip / Next Type</button></div>
+ <div id="status" class="status hidden"></div><div id="workout"></div>
+ <div class="card"><small>BODY WEIGHT</small><h3>Track today <span>Goal: <b id="goalLabel">195</b> lb</span></h3>
+ <div class="inline"><input id="bodyWeight" type="number" step=".1" placeholder="Weight"><button id="saveWeight">Save</button></div></div>
+</section>
+<section id="history" class="panel"><div class="card"><small>RECENT TRAINING</small><h2>Workout History</h2><div id="historyList"></div></div></section>
+<section id="progress" class="panel"><div class="card"><small>7-DAY VIEW</small><h2>Muscle Group Status</h2><div id="muscles"></div></div>
+<div class="card"><small>BODY WEIGHT</small><h2>Weight Trend</h2><div id="weights"></div></div></section>
+<section id="settings" class="panel">
+ <div class="card"><small>PROFILE</small><h2>Training Settings</h2>
+ <label>Goal weight (lb)<input id="goalWeight" type="number" step=".1"></label>
+ <label>Default workout length<select id="defaultDuration"><option>30</option><option>45</option><option>60</option></select></label></div>
+ <div class="card"><small>EQUIPMENT</small><h2>Available at Home</h2><div id="equipment"></div>
+ <p class="help">Cable exercises assume one single overhead cable and one single floor-level cable. Dual-cable/crossover movements are excluded.</p></div>
+ <div class="card"><small>WORKOUT ASSISTANCE</small><h2>Timers & Loading</h2>
+ <label class="toggle">Keep screen awake during workout <input id="awake" type="checkbox"></label>
+ <label>Compound rest<select id="compoundRest"><option value="60">60 sec</option><option value="90">90 sec</option><option value="120">120 sec</option><option value="150">150 sec</option></select></label>
+ <label>Accessory / superset rest<select id="accessoryRest"><option value="45">45 sec</option><option value="60">60 sec</option><option value="75">75 sec</option><option value="90">90 sec</option></select></label>
+ <div class="grid"><label>Barbell increment<input id="barInc" type="number" step="2.5"></label><label>Dumbbell increment (each)<input id="dbInc" type="number" step="2.5"></label>
+ <label>EZ-bar increment<input id="ezInc" type="number" step="2.5"></label><label>Cable increment<input id="cableInc" type="number" step="1"></label></div>
+ <p class="help"><b>Adjustable dumbbells:</b> 10–60 lb each. Suggestions will never exceed that range.</p></div>
+ <div class="card"><small>OPTIONAL</small><h2>Estimated 1-Rep Maxes</h2><p class="help">Used only when no exercise history exists.</p><div id="maxes" class="grid"></div></div>
+ <div class="card"><small>DATA</small><h2>Backup / Restore</h2><div class="actions"><button id="export">Export JSON</button><label class="file">Import JSON<input id="import" type="file" accept="application/json"></label><button id="reset">Reset Data</button></div></div>
+</section>
+</main>
+<div id="timer" class="timer hidden"><div><small>REST</small><strong id="timerText">01:30</strong><span id="timerHint"></span></div><div><button id="minus">−15</button><button id="timerSkip">Skip</button><button id="plus">+15</button></div></div>
+<script src="./app.js"></script></body></html>

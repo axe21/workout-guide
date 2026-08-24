@@ -1,12 +1,6 @@
-# OS / editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# Local backups / exports
 *.bak
 workout-guide-backup.json
-
-# Python local server artifacts
-__pycache__/
